@@ -1,32 +1,65 @@
-# React + TypeScript + Vite
+# Task Manager — Tugas Week 14
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplikasi pengelola task sederhana dengan frontend React, TypeScript, Vite, dan Tailwind CSS. Frontend memakai Fetch API untuk mengelola data pada backend Express; backend memakai Prisma untuk menyimpan task di PostgreSQL/Neon.
 
-Currently, two official plugins are available:
+## Endpoint API Week 10
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Backend berjalan di `http://localhost:3000`. Semua route task menggunakan prefix `/api/tasks`.
 
-## React Compiler
+| Method | Path | Request | Response |
+| --- | --- | --- | --- |
+| `GET` | `/api/tasks` | — | `200`, array task `{ id, title, createdAt }`, diurutkan dari yang lama. |
+| `POST` | `/api/tasks` | JSON `{ "title": "..." }` | `201`, task yang dibuat. Jika gagal: `500` dan JSON `{ "error": "Gagal menambahkan tugas" }`. |
+| `PUT` | `/api/tasks/:id` | `:id` adalah ID task; JSON `{ "title": "..." }` | `200`, task yang diperbarui. Jika tidak ditemukan: `404` dengan teks `Tugas tidak ditemukan`. |
+| `DELETE` | `/api/tasks/:id` | `:id` adalah ID task | `204`, tanpa body. Jika tidak ditemukan: `404` dengan teks `Tugas tidak ditemukan`. |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+`GET` mengembalikan `500` dengan JSON `{ "error": "Gagal mengambil data dari database" }` bila gagal mengambil data. Route create dan update menerima judul sebagai string di body JSON.
 
-## Expanding the Oxlint configuration
+## Menjalankan backend
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+cd backend
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Salin `backend/.env.example` menjadi `backend/.env`, lalu isi `DATABASE_URL` dengan URL database PostgreSQL/Neon milik Anda. Jangan commit file `.env`.
+
+```bash
+npx prisma generate
+npm start
+```
+
+Server tersedia di `http://localhost:3000`.
+
+## Menjalankan frontend
+
+Di terminal lain dari root repository:
+
+```bash
+cd frontend
+npm install
+```
+
+Opsional, salin `frontend/.env.example` menjadi `frontend/.env` untuk mengatur `VITE_API_URL`. Nilai default-nya adalah `http://localhost:3000/api`.
+
+```bash
+npm run dev
+```
+
+Buka URL Vite yang ditampilkan di terminal (umumnya `http://localhost:5173`). Pastikan backend sudah berjalan. Frontend memuat daftar task saat halaman dibuka dan memuat ulang data setelah task ditambah, diedit, atau dihapus.
+
+## Tangkapan layar
+
+- [Halaman utama](screenshots/halaman-utama.png)
+- [Form edit](screenshots/form-edit.png)
+
+Simpan tangkapan layar aplikasi dengan nama tersebut di folder `screenshots/` agar tautan ini dapat ditampilkan.
+
+## Pemeriksaan lokal
+
+```bash
+cd frontend
+npm run build
+```
+
+Sebelum mengumpulkan tugas, coba tambah task, edit, muat ulang halaman, hapus task, lalu muat ulang kembali untuk memastikan data sinkron dengan database.

@@ -13,11 +13,15 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
   if (!response.ok) {
     let message = `Permintaan gagal (${response.status} ${response.statusText}).`;
     try {
-      const body: unknown = await response.json();
-      if (body && typeof body === 'object' && 'error' in body && typeof body.error === 'string') message = body.error;
-    } catch {
-      try { const text = await response.text(); if (text) message = text; } catch { /* Keep HTTP status message. */ }
-    }
+      const text = await response.text();
+      if (text) {
+        try {
+          const body: unknown = JSON.parse(text);
+          if (body && typeof body === 'object' && 'error' in body && typeof body.error === 'string') message = body.error;
+          else message = text;
+        } catch { message = text; }
+      }
+    } catch { /* Keep HTTP status message. */ }
     throw new Error(message);
   }
   if (response.status === 204) return undefined as T;
