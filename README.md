@@ -1,4 +1,4 @@
-# Task Manager — Tugas Week 14
+# Tugas Week 14
 
 Aplikasi pengelola task sederhana dengan frontend React, TypeScript, Vite, dan Tailwind CSS. Frontend memakai Fetch API untuk mengelola data pada backend Express; backend memakai Prisma untuk menyimpan task di PostgreSQL/Neon.
 
@@ -33,14 +33,14 @@ Server tersedia di `http://localhost:3000`.
 
 ## Menjalankan frontend
 
-Di terminal lain dari root repository:
+Di terminal lain dari root repo yang sama:
 
 ```bash
 cd frontend
 npm install
 ```
 
-Opsional, salin `frontend/.env.example` menjadi `frontend/.env` untuk mengatur `VITE_API_URL`. Nilai default-nya adalah `http://localhost:3000/api`.
+Pastikan isi `.env` sudah berisi URL Database yang benar, lalu:
 
 ```bash
 npm run dev
@@ -48,18 +48,4 @@ npm run dev
 
 Buka URL Vite yang ditampilkan di terminal (umumnya `http://localhost:5173`). Pastikan backend sudah berjalan. Frontend memuat daftar task saat halaman dibuka dan memuat ulang data setelah task ditambah, diedit, atau dihapus.
 
-## Tangkapan layar
 
-- [Halaman utama](screenshots/halaman-utama.png)
-- [Form edit](screenshots/form-edit.png)
-
-Simpan tangkapan layar aplikasi dengan nama tersebut di folder `screenshots/` agar tautan ini dapat ditampilkan.
-
-## Pemeriksaan lokal
-
-```bash
-cd frontend
-npm run build
-```
-
-Sebelum mengumpulkan tugas, coba tambah task, edit, muat ulang halaman, hapus task, lalu muat ulang kembali untuk memastikan data sinkron dengan database.
