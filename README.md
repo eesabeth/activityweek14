@@ -22,8 +22,6 @@ cd backend
 npm install
 ```
 
-Salin `backend/.env.example` menjadi `backend/.env`, lalu isi `DATABASE_URL` dengan URL database PostgreSQL/Neon milik Anda. Jangan commit file `.env`.
-
 ```bash
 npx prisma generate
 npm start
@@ -48,4 +46,15 @@ npm run dev
 
 Buka URL Vite yang ditampilkan di terminal (umumnya `http://localhost:5173`). Pastikan backend sudah berjalan. Frontend memuat daftar task saat halaman dibuka dan memuat ulang data setelah task ditambah, diedit, atau dihapus.
 
+## Screenshots
+
+Berikut beberapa hasil uji di website:  
+- Edit task:
+  <img src="screenshots/editTask.png" width="450">
+  <img src="screenshots/editdeleteTask.png" width="450">  
+- Add task:
+  <img src="screenshots/addTask.png" width="450">
+  <img src="screenshots/addTask2.png" width="450">
+- Delete task:
+  <img src="screenshots/deleteTask2.png" width="450">
 
